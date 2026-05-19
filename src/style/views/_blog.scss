@@ -1,0 +1,52 @@
+@use "../color";
+
+.blogs-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.blog-img {
+  width: 100%;
+  max-width: 526px;
+  height: 256px;
+  object-fit: cover;
+  margin-right: 24px;
+}
+
+.blog-icon {
+  display: flex;
+  align-items: center;
+}
+
+.blog-intro {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.blogs-content-cat {
+  display: flex;
+  margin-bottom: 12px;
+  gap: 8px;
+  align-items: center;
+  list-style: none;
+
+  li:not(:last-child)::after {
+    content: "·";
+    margin-left: 8px;
+  }
+}
+
+.blogs-list {
+  li {
+    text-align: center;
+    padding: 12px 0px;
+    &.active {
+      background-color: color.$neutral-900;
+      a {
+        color: color.$neutral-0;
+      }
+    }
+  }
+}

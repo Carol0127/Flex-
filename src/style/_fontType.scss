@@ -1,0 +1,83 @@
+$breakpoint-mobile: 767px !default;
+
+@mixin font-style($desktop-size, $mobile-size, $weight: 700, $line-height: 1.5) {
+  font-size: $desktop-size;
+  font-weight: $weight;
+  line-height: $line-height;
+
+  @media (max-width: $breakpoint-mobile) {
+    font-size: $mobile-size;
+  }
+}
+
+.display1 {
+  @include font-style(300px, 160px, 700, 1.2);
+}
+
+.display2 {
+  @include font-style(160px, 80px, 700, 1.2);
+}
+
+.heading-xxx {
+  @include font-style(80px, 48px, 700, 1.2);
+}
+
+.heading-xx {
+  @include font-style(48px, 40px, 700, 1.2);
+}
+
+.heading-xl {
+  @include font-style(40px, 32px, 700, 1.2);
+}
+
+.heading-l {
+  @include font-style(32px, 28px);
+}
+
+.heading-m {
+  @include font-style(28px, 24px);
+}
+
+.heading-s {
+  @include font-style(24px, 20px);
+}
+
+.heading-xs {
+  @include font-style(20px, 18px);
+}
+
+.heading-xxs {
+  @include font-style(18px, 16px);
+}
+
+.heading-xxxs {
+  @include font-style(16px, 14px);
+}
+
+.heading-xxxxs {
+  @include font-style(14px, 14px);
+}
+
+.label-m {
+  @include font-style(16px, 14px, 500);
+}
+
+.label-s {
+  @include font-style(14px, 13px, 500);
+}
+
+.label-xs {
+  @include font-style(13px, 13px, 500);
+}
+
+.body-m {
+  @include font-style(16px, 14px, 500);
+}
+
+.body-s {
+  @include font-style(14px, 13px, 500);
+}
+
+.body-xs {
+  @include font-style(13px, 13px, 500);
+}
