@@ -45,6 +45,7 @@ const blogs = [
     shares: 2,
   },
 ];
+
 const blogsListData = [
   "全部",
   "品牌設計",
@@ -56,31 +57,28 @@ const blogsListData = [
   "後端架構",
   "AI 趨勢應用",
 ];
+
 const blogsList = document.querySelector("#blogs-list");
 const blogsContent = document.querySelector("#blogs-content");
 
-const init = () => {
-  blogsList.innerHTML = blogsListData
-    .map((list, index) => {
-      const activeClass = index === 0 ? "active" : "";
-      return `<li class="heading-xxs ${activeClass}"><a href="index.html">${list}</a></li>`;
-    })
-    .join("");
+const renderBlogs = (blogsArray) => {
+  if (blogsArray.length === 0) {
+    blogsContent.innerHTML = `<p class="body-m" style="text-align:center; padding: 40px 0;">目前沒有相關分類的文章。</p>`;
+    return;
+  }
 
-  blogsContent.innerHTML = blogs
+  blogsContent.innerHTML = blogsArray
     .map((blog) => {
       return `<a href="#" class="blogs-content-intro">
-              <img
-                src="${blog.image}"
-                alt="${blog.alt}"
-                class="blog-img"
-              />
+                 <div class="blog-img-wrapper">
+                    <img src="${blog.image}" alt="${blog.alt}" class="blog-img"/>
+                  </div>
               <div class="blog-intro">
                 <ul class="blogs-content-cat body-m">
                 ${blog.categories.map((category) => `<li>${category}</li>`).join("")}
               </ul>
                 <h2 class="heading-s mb-3">${blog.title}</h2>
-                <div class="display-flex justify-content-between">
+                <div class="display-flex justify-content-between ">
                   <p class="body-s">${blog.date}</p>
                   <div class="display-flex">
                     <p class="body-s blog-icon mr-3"><span class="material-symbols-outlined mr-1">share</span>${blog.views} views</p>
@@ -92,4 +90,37 @@ const init = () => {
     })
     .join("");
 };
+
+const init = () => {
+  blogsList.innerHTML = blogsListData
+    .map((list, index) => {
+      const activeClass = index === 0 ? "active" : "";
+      return `<li class="heading-xxs ${activeClass}"><a href="#">${list}</a></li>`;
+    })
+    .join("");
+
+  renderBlogs(blogs);
+};
+
 init();
+
+blogsList.addEventListener("click", (e) => {
+  e.preventDefault();
+
+  if (e.target.tagName !== "A") return;
+
+  const selectedCategory = e.target.textContent;
+
+  const currentActiveLi = blogsList.querySelector("li.active");
+  if (currentActiveLi) {
+    currentActiveLi.classList.remove("active");
+  }
+  e.target.parentElement.classList.add("active");
+
+  if (selectedCategory === "全部") {
+    renderBlogs(blogs);
+  } else {
+    const filteredBlogs = blogs.filter((blog) => blog.categories.includes(selectedCategory));
+    renderBlogs(filteredBlogs);
+  }
+});
