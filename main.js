@@ -69,7 +69,7 @@ const init = () => {
 
   blogsContent.innerHTML = blogs
     .map((blog) => {
-      return `<a href="#" class="display-flex">
+      return `<a href="#" class="blogs-content-intro">
               <img
                 src="${blog.image}"
                 alt="${blog.alt}"
